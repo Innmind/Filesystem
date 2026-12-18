@@ -159,7 +159,7 @@ final class Directory
     }
 
     /**
-     * @param callable(File|self): File $map
+     * @param callable(File|self): (File|self) $map
      */
     #[\NoDiscard]
     public function map(callable $map): self

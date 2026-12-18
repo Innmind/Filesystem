@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- Allowed return type of `Directory::map()` `callable` is `File|Directory`
+
 ## 9.1.0 - 2026-08-01
 
 ### Changed
