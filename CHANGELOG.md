@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## 9.1.1 - 2026-12-18
 
 ### Fixed
 
