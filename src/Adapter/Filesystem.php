@@ -20,6 +20,7 @@ use Innmind\Immutable\{
     Sequence,
     Str,
     Attempt,
+    Identity,
     SideEffect,
 };
 
@@ -100,14 +101,16 @@ final class Filesystem implements Implementation
                 default => File::of(
                     $name,
                     Content::io($file->read()),
-                    $file
-                        ->mediaType()
-                        ->maybe()
-                        ->flatMap(MediaType::maybe(...))
-                        ->match(
-                            static fn($mediaType) => $mediaType,
-                            static fn() => null,
-                        ),
+                    Identity::defer(
+                        static fn() => $file
+                            ->mediaType()
+                            ->maybe()
+                            ->flatMap(MediaType::maybe(...))
+                            ->match(
+                                static fn($mediaType) => $mediaType,
+                                static fn() => MediaType::null(),
+                            ),
+                    ),
                 ),
             });
     }

@@ -5,41 +5,56 @@ namespace Innmind\Filesystem;
 
 use Innmind\Filesystem\File\Content;
 use Innmind\MediaType\MediaType;
+use Innmind\Immutable\Identity;
 
 /**
  * @psalm-immutable
  */
 final class File
 {
+    /**
+     * @param Identity<MediaType> $mediaType
+     */
     private function __construct(
         private Name $name,
         private Content $content,
-        private MediaType $mediaType,
+        private Identity $mediaType,
     ) {
     }
 
     /**
      * @psalm-pure
+     *
+     * @param MediaType|Identity<MediaType>|null $mediaType
      */
     #[\NoDiscard]
     public static function of(
         Name $name,
         Content $content,
-        ?MediaType $mediaType = null,
+        MediaType|Identity|null $mediaType = null,
     ): self {
-        return new self($name, $content, $mediaType ?? MediaType::null());
+        return new self(
+            $name,
+            $content,
+            match (true) {
+                \is_null($mediaType) => Identity::of(MediaType::null()),
+                $mediaType instanceof MediaType => Identity::of($mediaType),
+                default => $mediaType,
+            },
+        );
     }
 
     /**
      * @psalm-pure
      *
      * @param non-empty-string $name
+     * @param MediaType|Identity<MediaType>|null $mediaType
      */
     #[\NoDiscard]
     public static function named(
         string $name,
         Content $content,
-        ?MediaType $mediaType = null,
+        MediaType|Identity|null $mediaType = null,
     ): self {
         return self::of(Name::of($name), $content, $mediaType);
     }
@@ -59,7 +74,7 @@ final class File
     #[\NoDiscard]
     public function mediaType(): MediaType
     {
-        return $this->mediaType;
+        return $this->mediaType->unwrap();
     }
 
     #[\NoDiscard]
@@ -71,7 +86,7 @@ final class File
     #[\NoDiscard]
     public function withContent(Content $content, ?MediaType $mediaType = null): self
     {
-        return new self(
+        return self::of(
             $this->name,
             $content,
             $mediaType ?? $this->mediaType,

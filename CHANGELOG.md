@@ -6,6 +6,7 @@
 
 - Requires `innmind/validation:~3.3`
 - Requires `innmind/static-analysis:~2.1`
+- File media type loading is now deferred to avoid accessing files when not needed
 
 ## 9.1.1 - 2026-12-18
 
