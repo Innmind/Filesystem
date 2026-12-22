@@ -120,7 +120,10 @@ final class OneShot implements Implementation
             throw new \LogicException("Content can't be loaded twice");
         }
 
-        /** @psalm-suppress InaccessibleProperty */
+        /**
+         * @psalm-suppress InaccessibleProperty
+         * @psalm-suppress ImpurePropertyAssignment
+         */
         $this->loaded = true;
     }
 }

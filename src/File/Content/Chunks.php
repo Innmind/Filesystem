@@ -4,7 +4,7 @@ declare(strict_types = 1);
 namespace Innmind\Filesystem\File\Content;
 
 use Innmind\IO\Stream\Size;
-use Innmind\Validation\Is;
+use Innmind\Validation\Type;
 use Innmind\Immutable\{
     Sequence,
     SideEffect,
@@ -98,8 +98,8 @@ final class Chunks implements Implementation
                 ),
         )
             ->keep(
-                Is::value(0)
-                    ->or(Is::int()->positive())
+                Type::value(0)
+                    ->or(Type::int()->positive())
                     ->asPredicate(),
             )
             ->map(Size::of(...));
